@@ -1,0 +1,120 @@
+{
+  "announce": {
+    "tag": "NOUVEAU",
+    "html": "Le <b>Brand Tracker</b> est disponible — reconstituez le funnel complet de vos concurrents.",
+    "linkText": "Découvrir →",
+    "link": "#features"
+  },
+  "signupEmail": "perfectdude046@gmail.com",
+  "hero": {
+    "badge": "+12 000 e-commerçants nous font déjà confiance",
+    "titleBefore": "Trouvez les produits",
+    "typingWords": ["gagnants", "tendance", "rentables", "viraux"],
+    "titleAfter": "avant tout le monde.",
+    "sub": "TrendTrack scanne des milliers de boutiques Shopify & WooCommerce et des millions de publicités chaque jour pour détecter en temps réel ce qui explose — avant que ça sature.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "▶  Voir la démo live",
+    "rating": "4,8/5",
+    "ratingCount": "noté par plus de 900 utilisateurs"
+  },
+  "stats": [
+    { "to": 8500, "suffix": "+", "label": "boutiques scannées chaque jour" },
+    { "to": 1200000, "suffix": "+", "label": "publicités dans l'Ad Library" },
+    { "to": 45000, "suffix": "+", "label": "produits trackés en temps réel" },
+    { "to": 12000, "suffix": "+", "label": "e-commerçants actifs" }
+  ],
+  "plans": [
+    {
+      "name": "Gratuit",
+      "desc": "Pour découvrir l'outil et faire vos premières recherches.",
+      "monthly": 0,
+      "annual": 0,
+      "cta": "Commencer",
+      "popular": false,
+      "features": ["7 outils inclus", "Top 10 des produits du jour", "Recherches limitées", "Sans carte bancaire"]
+    },
+    {
+      "name": "Starter",
+      "desc": "Pour les dropshippers qui cherchent leur premier produit gagnant.",
+      "monthly": 45,
+      "annual": 31,
+      "cta": "Essayer Starter",
+      "popular": false,
+      "features": ["Produits gagnants illimités", "Boutiques en tendance", "Analytics de boutiques", "Extension Chrome"]
+    },
+    {
+      "name": "Pro",
+      "desc": "Pour scaler : ad spy complet, tracking concurrents et data illimitée.",
+      "monthly": 89,
+      "annual": 63,
+      "cta": "Essayer Pro",
+      "popular": true,
+      "features": ["Tout Starter, plus :", "Ad Library — résultats illimités", "Suivi de 30 concurrents", "Brand Tracker", "2 000 pages annonceurs / mois"]
+    },
+    {
+      "name": "Business",
+      "desc": "Pour les équipes, agences et marques établies.",
+      "monthly": 149,
+      "annual": 105,
+      "cta": "Contacter l'équipe",
+      "popular": false,
+      "features": ["Tout Pro, plus :", "Concurrents illimités", "Multi-utilisateurs", "Support prioritaire", "Onboarding dédié"]
+    }
+  ],
+  "testimonials": [
+    {
+      "emoji": "🧔",
+      "quote": "TrendTrack a été un vrai game changer. Aucun outil n'est aussi complet ni ne donne autant de data. C'est aujourd'hui le seul abonnement que je garde.",
+      "name": "Karim B.",
+      "role": "Dropshipper — 7 chiffres"
+    },
+    {
+      "emoji": "👩‍💼",
+      "quote": "Le Brand Tracker m'a permis de reconstituer le funnel complet d'un concurrent en une après-midi. J'ai adapté mes créatives et mon ROAS a doublé en deux semaines.",
+      "name": "Sarah L.",
+      "role": "Media buyer — agence e-com"
+    },
+    {
+      "emoji": "🧑‍💻",
+      "quote": "Je repérais mes produits à la main sur TikTok, je perdais des heures. Maintenant j'ouvre TrendTrack le matin et j'ai ma shortlist en 10 minutes, avec le CA estimé des boutiques.",
+      "name": "Thomas R.",
+      "role": "Fondateur — marque DTC"
+    },
+    {
+      "emoji": "👩‍🚀",
+      "quote": "Enfin un outil français, avec un support qui répond vite et une interface claire. L'extension Chrome est devenue un réflexe : j'analyse chaque boutique que je croise.",
+      "name": "Émilie D.",
+      "role": "Freelance e-commerce"
+    }
+  ],
+  "faq": [
+    {
+      "q": "D'où viennent les données de TrendTrack ?",
+      "a": "Nos robots scannent en continu des milliers de boutiques Shopify, WooCommerce et autres plateformes, ainsi que les bibliothèques publicitaires de Meta, TikTok et Pinterest. Les données de trafic et de chiffre d'affaires sont des estimations calculées à partir de multiples signaux publics."
+    },
+    {
+      "q": "Le plan gratuit est-il vraiment gratuit ?",
+      "a": "Oui. Le plan gratuit donne accès à 7 outils avec des limites d'usage, sans carte bancaire et sans durée limite. C'est le meilleur moyen de tester l'outil avant de passer sur un plan payant."
+    },
+    {
+      "q": "Puis-je annuler à tout moment ?",
+      "a": "Bien sûr. Les abonnements sont sans engagement : vous pouvez annuler en un clic depuis votre espace client, et vous gardez l'accès jusqu'à la fin de la période déjà payée."
+    },
+    {
+      "q": "En quoi TrendTrack est différent des autres adspy tools ?",
+      "a": "TrendTrack ne se limite pas aux publicités : il relie les pubs aux boutiques et aux produits. Vous voyez l'annonce, la landing page associée, le trafic et le CA estimés de la boutique, son thème et ses apps — tout le funnel, dans un seul outil. Et c'est un outil français, avec un support en français."
+    },
+    {
+      "q": "À qui s'adresse TrendTrack ?",
+      "a": "Aux dropshippers à la recherche de la perle rare, aux media buyers qui optimisent leur ROAS, aux freelances qui prospectent des clients e-commerce, et aux marques DTC qui veulent surveiller leurs concurrents."
+    },
+    {
+      "q": "Y a-t-il une réduction sur l'abonnement annuel ?",
+      "a": "Oui : la facturation annuelle vous fait économiser 30% par rapport au tarif mensuel, et la facturation trimestrielle 15%. Le changement de plan est possible à tout moment."
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 TrendTrack — Fait avec 🇫🇷 en France",
+    "note": "Maquette de démonstration — inspirée de trendtrack.io"
+  }
+}

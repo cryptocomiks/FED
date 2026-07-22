@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin — TrendTrack</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090f;--bg2:#0b0e17;--card:#10141f;--card2:#141927;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --txt:#eef1f8;--muted:#98a0b3;--dim:#5c6478;
+  --acc:#8aff6b;--accd:rgba(138,255,107,.12);--vio:#8b7bff;--red:#f87171;--amber:#fbbf24;
+}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+a{color:var(--acc);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 13px;color:var(--txt);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:70px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 5px}
+label:first-child{margin-top:0}
+.hint{font-size:11.5px;color:var(--dim);margin-top:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 120px}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(7,9,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:30px}
+.topin{max-width:880px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:17px}
+.logomark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#2dd4bf);display:grid;place-items:center;color:#07240b;font-size:15px}
+.topbtns{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#07240b;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:11px;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(138,255,107,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.dark{background:var(--card2);color:var(--txt);border:1px solid var(--line2)}
+.btn.danger{background:transparent;border:1px solid rgba(248,113,113,.4);color:var(--red)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+.card h2{font-size:17px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.card h2 .ic{width:32px;height:32px;border-radius:9px;background:var(--accd);display:grid;place-items:center;font-size:15px}
+.card .desc{color:var(--dim);font-size:12.5px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid4{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 12px}
+@media(max-width:640px){.grid2,.grid4{grid-template-columns:1fr}}
+
+/* list items (faq, testimonials, stats, plans) */
+.item{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;position:relative}
+.item .rm{position:absolute;top:10px;right:10px;color:var(--dim);font-size:15px;padding:4px 8px;border-radius:8px;transition:all .2s}
+.item .rm:hover{color:var(--red);background:rgba(248,113,113,.1)}
+.addbtn{margin-top:14px;font-size:13px;font-weight:600;color:var(--acc);border:1px dashed rgba(138,255,107,.4);border-radius:10px;padding:9px 16px;width:100%;transition:background .2s}
+.addbtn:hover{background:var(--accd)}
+.chkrow{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.chkrow input{width:auto}
+
+/* login */
+#login .card{max-width:520px;margin:60px auto}
+.steps{font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.steps li{margin:6px 0 6px 18px}
+.steps code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:12px;color:var(--amber)}
+
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:14px 22px;font-size:14px;font-weight:600;z-index:1000;transition:transform .35s cubic-bezier(.2,.6,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.ok{border-color:rgba(138,255,107,.5)}
+#toast.ko{border-color:rgba(248,113,113,.5)}
+
+/* save bar */
+#savebar{position:fixed;bottom:0;left:0;right:0;background:rgba(7,9,15,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:14px 20px;display:none;z-index:200}
+#savebar.show{display:block}
+#savebar .in{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+#savebar .st{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--accd);color:var(--acc)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topin">
+    <span class="logo"><span class="logomark">📈</span>TrendTrack <span class="badge">ADMIN</span></span>
+    <div class="topbtns">
+      <a class="btn dark" id="viewsite" href="trendtrack.html" target="_blank" rel="noopener">👁 Voir le site</a>
+      <button class="btn danger hidden" id="logout">Déconnexion</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <div class="wrap">
+    <div class="card">
+      <h2><span class="ic">🔐</span> Connexion administrateur</h2>
+      <p class="desc">L'admin publie vos modifications directement sur GitHub. Il vous faut un « token » GitHub (une clé personnelle) :</p>
+      <ol class="steps">
+        <li>Allez sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+        <li>Nom : <code>trendtrack-admin</code> · Repository access : <b>Only select repositories</b> → <code>cryptocomiks/FED</code></li>
+        <li>Permissions → Repository permissions → <b>Contents</b> : <code>Read and write</code></li>
+        <li>Cliquez « Generate token » et collez-le ci-dessous.</li>
+      </ol>
+      <label>Votre token GitHub</label>
+      <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+      <div class="chkrow"><input type="checkbox" id="remember" checked><span>Se souvenir de moi sur cet appareil</span></div>
+      <p class="hint">⚠️ Ne partagez jamais ce token. Il reste uniquement dans votre navigateur.</p>
+      <button class="btn" id="connect" style="margin-top:18px;width:100%;justify-content:center">Se connecter →</button>
+      <p class="hint" id="loginmsg" style="margin-top:10px"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div id="editor" class="hidden">
+  <div class="wrap">
+
+    <div class="card">
+      <h2><span class="ic">🌿</span> Branche de publication</h2>
+      <p class="desc">Les modifications sont enregistrées sur cette branche du dépôt GitHub.</p>
+      <select id="branch"></select>
+      <p class="hint">Le site que vous consultez via githack doit pointer sur la même branche.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">📣</span> Bandeau d'annonce</h2>
+      <div class="grid4">
+        <div><label>Texte (HTML autorisé, ex. &lt;b&gt;gras&lt;/b&gt;)</label><input data-k="announce.html"></div>
+        <div><label>Étiquette</label><input data-k="announce.tag"></div>
+        <div><label>Texte du lien</label><input data-k="announce.linkText"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">🦸</span> Section principale (hero)</h2>
+      <label>Badge au-dessus du titre</label><input data-k="hero.badge">
+      <div class="grid2">
+        <div><label>Titre — début</label><input data-k="hero.titleBefore"></div>
+        <div><label>Titre — fin</label><input data-k="hero.titleAfter"></div>
+      </div>
+      <label>Mots animés (séparés par des virgules)</label><input id="typingwords">
+      <label>Sous-titre</label><textarea data-k="hero.sub"></textarea>
+      <div class="grid2">
+        <div><label>Bouton principal</label><input data-k="hero.ctaPrimary"></div>
+        <div><label>Bouton secondaire</label><input data-k="hero.ctaSecondary"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Note (ex. 4,8/5)</label><input data-k="hero.rating"></div>
+        <div><label>Texte de la note</label><input data-k="hero.ratingCount"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">✉️</span> Inscriptions (offre gratuite)</h2>
+      <p class="desc">Chaque inscription (prénom + email + plan choisi) vous est envoyée par email via FormSubmit.co (gratuit). Au tout premier envoi, FormSubmit vous enverra un email « Activate » : cliquez dessus une fois pour activer la réception.</p>
+      <label>Email qui reçoit les inscriptions</label><input data-k="signupEmail">
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">🔢</span> Chiffres clés</h2>
+      <div id="statslist"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">💳</span> Tarifs</h2>
+      <p class="desc">Une fiche par plan. « Fonctionnalités » : une ligne par élément.</p>
+      <div id="planslist"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">💬</span> Témoignages</h2>
+      <div id="testilist"></div>
+      <button class="addbtn" id="addtesti">+ Ajouter un témoignage</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">❓</span> FAQ</h2>
+      <div id="faqlist"></div>
+      <button class="addbtn" id="addfaq">+ Ajouter une question</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic">🦶</span> Pied de page</h2>
+      <div class="grid2">
+        <div><label>Copyright</label><input data-k="footer.copyright"></div>
+        <div><label>Note</label><input data-k="footer.note"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="savebar">
+  <div class="in">
+    <span class="st" id="savest">Modifications non publiées</span>
+    <div style="display:flex;gap:10px">
+      <button class="btn dark" id="reload">↺ Recharger</button>
+      <button class="btn" id="save">🚀 Publier les modifications</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const OWNER='cryptocomiks',REPO='FED',FILE='site-config.json';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let TOKEN=null,CFG=null,SHA=null,BRANCH=null,dirty=false;
+
+/* ---------- utils ---------- */
+function toast(msg,ok=true){const t=$('#toast');t.textContent=msg;t.className=ok?'ok show':'ko show';setTimeout(()=>t.classList.remove('show'),4200)}
+function b64decode(b){const bin=atob(b.replace(/\n/g,''));const bytes=new Uint8Array([...bin].map(c=>c.charCodeAt(0)));return new TextDecoder().decode(bytes)}
+function b64encode(s){const bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+async function gh(path,opts={}){
+  const r=await fetch('https://api.github.com'+path,{...opts,headers:{
+    'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;try{e.body=await r.json()}catch(_){}throw e}
+  return r.status===204?null:r.json();
+}
+function get(obj,path){return path.split('.').reduce((o,k)=>o&&o[k],obj)}
+function set(obj,path,val){const ks=path.split('.');const last=ks.pop();ks.reduce((o,k)=>o[k]=o[k]||{},obj)[last]=val}
+function markDirty(){dirty=true;$('#savest').textContent='Modifications non publiées';$('#savebar').classList.add('show')}
+
+/* ---------- login ---------- */
+const saved=localStorage.getItem('tt_admin_token');
+if(saved){$('#token').value=saved}
+$('#connect').onclick=connect;
+$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')connect()});
+async function connect(){
+  TOKEN=$('#token').value.trim();
+  if(!TOKEN){$('#loginmsg').textContent='Collez votre token GitHub.';return}
+  $('#connect').disabled=true;$('#loginmsg').textContent='Connexion…';
+  try{
+    await gh(`/repos/${OWNER}/${REPO}`);
+    if($('#remember').checked)localStorage.setItem('tt_admin_token',TOKEN);
+    const branches=await gh(`/repos/${OWNER}/${REPO}/branches?per_page=100`);
+    const sel=$('#branch');sel.innerHTML='';
+    const savedBr=localStorage.getItem('tt_admin_branch');
+    branches.forEach(b=>{const o=document.createElement('option');o.value=o.textContent=b.name;sel.appendChild(o)});
+    const prefer=savedBr&&branches.some(b=>b.name===savedBr)?savedBr:
+      (branches.some(b=>b.name==='claude/landing-page-interactive-4305np')?'claude/landing-page-interactive-4305np':'main');
+    sel.value=prefer;
+    await loadConfig(sel.value);
+    $('#login').classList.add('hidden');$('#editor').classList.remove('hidden');$('#logout').classList.remove('hidden');
+  }catch(e){
+    $('#loginmsg').textContent=e.status===401?'Token invalide ou expiré.':'Erreur : '+(e.body&&e.body.message||e.message);
+  }finally{$('#connect').disabled=false}
+}
+$('#logout').onclick=()=>{localStorage.removeItem('tt_admin_token');location.reload()};
+
+/* ---------- load config ---------- */
+$('#branch').addEventListener('change',async e=>{
+  if(dirty&&!confirm('Des modifications non publiées seront perdues. Continuer ?')){e.target.value=BRANCH;return}
+  try{await loadConfig(e.target.value)}catch(_){}
+});
+async function loadConfig(branch){
+  try{
+    const f=await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${encodeURIComponent(branch)}`);
+    CFG=JSON.parse(b64decode(f.content));SHA=f.sha;BRANCH=branch;
+    localStorage.setItem('tt_admin_branch',branch);
+    $('#viewsite').href=`https://raw.githack.com/${OWNER}/${REPO}/${branch}/trendtrack.html`;
+    render();dirty=false;$('#savebar').classList.remove('show');
+    toast('Contenu chargé depuis « '+branch+' » ✓');
+  }catch(e){
+    if(e.status===404){toast('site-config.json introuvable sur « '+branch+' » — choisissez une autre branche.',false)}
+    else toast('Erreur de chargement : '+(e.body&&e.body.message||e.message),false);
+    throw e;
+  }
+}
+
+/* ---------- render editor ---------- */
+function render(){
+  /* simple fields */
+  $$('[data-k]').forEach(el=>{
+    el.value=get(CFG,el.dataset.k)??'';
+    el.oninput=()=>{set(CFG,el.dataset.k,el.value);markDirty()};
+  });
+  /* typing words */
+  const tw=$('#typingwords');
+  tw.value=(CFG.hero.typingWords||[]).join(', ');
+  tw.oninput=()=>{CFG.hero.typingWords=tw.value.split(',').map(s=>s.trim()).filter(Boolean);markDirty()};
+
+  /* stats */
+  $('#statslist').innerHTML=CFG.stats.map((s,i)=>`<div class="item">
+    <div class="grid4">
+      <div><label>Libellé</label><input data-stat="${i}.label" value="${esc(s.label)}"></div>
+      <div><label>Nombre</label><input type="number" data-stat="${i}.to" value="${esc(s.to)}"></div>
+      <div><label>Suffixe</label><input data-stat="${i}.suffix" value="${esc(s.suffix||'')}"></div>
+    </div>
+  </div>`).join('');
+  $$('[data-stat]').forEach(el=>el.oninput=()=>{
+    const [i,k]=el.dataset.stat.split('.');
+    CFG.stats[+i][k]=k==='to'?+el.value:el.value;markDirty();
+  });
+
+  /* plans */
+  $('#planslist').innerHTML=CFG.plans.map((p,i)=>`<div class="item">
+    <div class="grid2">
+      <div><label>Nom du plan</label><input data-plan="${i}.name" value="${esc(p.name)}"></div>
+      <div><label>Bouton</label><input data-plan="${i}.cta" value="${esc(p.cta)}"></div>
+    </div>
+    <label>Description</label><input data-plan="${i}.desc" value="${esc(p.desc)}">
+    <div class="grid2">
+      <div><label>Prix mensuel (€)</label><input type="number" data-plan="${i}.monthly" value="${esc(p.monthly)}"></div>
+      <div><label>Prix annuel (€/mois)</label><input type="number" data-plan="${i}.annual" value="${esc(p.annual)}"></div>
+    </div>
+    <label>Fonctionnalités (une par ligne)</label><textarea data-planfeat="${i}">${esc(p.features.join('\n'))}</textarea>
+    <div class="chkrow"><input type="checkbox" data-planpop="${i}" ${p.popular?'checked':''}><span>Plan mis en avant (« le plus populaire »)</span></div>
+  </div>`).join('');
+  $$('[data-plan]').forEach(el=>el.oninput=()=>{
+    const [i,k]=el.dataset.plan.split('.');
+    CFG.plans[+i][k]=(k==='monthly'||k==='annual')?+el.value:el.value;markDirty();
+  });
+  $$('[data-planfeat]').forEach(el=>el.oninput=()=>{
+    CFG.plans[+el.dataset.planfeat].features=el.value.split('\n').map(s=>s.trim()).filter(Boolean);markDirty();
+  });
+  $$('[data-planpop]').forEach(el=>el.onchange=()=>{
+    CFG.plans[+el.dataset.planpop].popular=el.checked;markDirty();
+  });
+
+  /* testimonials */
+  $('#testilist').innerHTML=CFG.testimonials.map((t,i)=>`<div class="item">
+    <button class="rm" data-rmtesti="${i}" title="Supprimer">✕</button>
+    <div class="grid4">
+      <div><label>Nom</label><input data-testi="${i}.name" value="${esc(t.name)}"></div>
+      <div><label>Rôle</label><input data-testi="${i}.role" value="${esc(t.role)}"></div>
+      <div><label>Emoji</label><input data-testi="${i}.emoji" value="${esc(t.emoji||'🙂')}"></div>
+    </div>
+    <label>Citation</label><textarea data-testi="${i}.quote">${esc(t.quote)}</textarea>
+  </div>`).join('');
+  $$('[data-testi]').forEach(el=>el.oninput=()=>{
+    const [i,k]=el.dataset.testi.split('.');CFG.testimonials[+i][k]=el.value;markDirty();
+  });
+  $$('[data-rmtesti]').forEach(el=>el.onclick=()=>{CFG.testimonials.splice(+el.dataset.rmtesti,1);markDirty();render()});
+
+  /* faq */
+  $('#faqlist').innerHTML=CFG.faq.map((f,i)=>`<div class="item">
+    <button class="rm" data-rmfaq="${i}" title="Supprimer">✕</button>
+    <label>Question</label><input data-faq="${i}.q" value="${esc(f.q)}">
+    <label>Réponse</label><textarea data-faq="${i}.a">${esc(f.a)}</textarea>
+  </div>`).join('');
+  $$('[data-faq]').forEach(el=>el.oninput=()=>{
+    const [i,k]=el.dataset.faq.split('.');CFG.faq[+i][k]=el.value;markDirty();
+  });
+  $$('[data-rmfaq]').forEach(el=>el.onclick=()=>{CFG.faq.splice(+el.dataset.rmfaq,1);markDirty();render()});
+}
+$('#addtesti').onclick=()=>{CFG.testimonials.push({emoji:'🙂',quote:'',name:'',role:''});markDirty();render()};
+$('#addfaq').onclick=()=>{CFG.faq.push({q:'',a:''});markDirty();render()};
+
+/* ---------- save / publish ---------- */
+$('#reload').onclick=async()=>{
+  if(dirty&&!confirm('Abandonner les modifications non publiées ?'))return;
+  await loadConfig(BRANCH);
+};
+$('#save').onclick=async()=>{
+  const btn=$('#save');btn.disabled=true;btn.textContent='Publication…';
+  try{
+    const res=await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}`,{
+      method:'PUT',
+      body:JSON.stringify({
+        message:'Mise à jour du contenu du site via l\'admin',
+        content:b64encode(JSON.stringify(CFG,null,2)+'\n'),
+        sha:SHA,
+        branch:BRANCH
+      })
+    });
+    SHA=res.content.sha;dirty=false;
+    $('#savest').textContent='✓ Publié à '+new Date().toLocaleTimeString('fr-FR');
+    toast('Modifications publiées ! Le site se met à jour d\'ici 1 à 2 minutes (cache).');
+  }catch(e){
+    if(e.status===409){toast('Conflit : le fichier a changé entre-temps. Rechargez puis réessayez.',false)}
+    else toast('Échec de la publication : '+(e.body&&e.body.message||e.message),false);
+  }finally{btn.disabled=false;btn.textContent='🚀 Publier les modifications'}
+};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</body>
+</html>

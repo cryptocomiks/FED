@@ -271,6 +271,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
 #top.show{opacity:1;pointer-events:auto}
 #top:hover{transform:translateY(-3px);border-color:var(--acc)}
 
+/* ============ SIGNUP MODAL ============ */
+.modal-ov{position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1100;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
+.modal-ov.open{opacity:1;pointer-events:auto}
+.modal{width:min(460px,94vw);background:var(--card2);border:1px solid var(--line2);border-radius:20px;padding:34px 30px;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.6,.2,1);box-shadow:0 40px 120px rgba(0,0,0,.7);position:relative}
+.modal-ov.open .modal{transform:none}
+.mclose{position:absolute;top:14px;right:16px;color:var(--dim);font-size:22px;line-height:1;padding:4px;transition:color .2s}
+.mclose:hover{color:var(--txt)}
+.modal h3{font-size:22px;margin-bottom:6px}
+.modal .msub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.modal .planpill{display:inline-block;background:var(--accd);border:1px solid rgba(138,255,107,.3);color:var(--acc);font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;margin-bottom:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;color:var(--txt);font-size:14.5px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(138,255,107,.12)}
+.field input.err{border-color:var(--red)}
+.mmsg{font-size:13px;margin-top:12px;display:none}
+.mmsg.err{display:block;color:var(--red)}
+.modal .btn{width:100%;justify-content:center;margin-top:8px}
+.msuccess{display:none;text-align:center;padding:14px 0 6px}
+.msuccess .big{font-size:44px;margin-bottom:12px}
+.msuccess h3{margin-bottom:8px}
+.msuccess p{color:var(--muted);font-size:14px}
+.modal.done form{display:none}
+.modal.done .msuccess{display:block}
+.hpoy{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
 /* ============ RESPONSIVE ============ */
 @media(max-width:960px){
   .fgrid,.pgrid{grid-template-columns:repeat(2,1fr)}
@@ -299,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
 <div id="prog"></div>
 
 <!-- ANNOUNCE -->
-<div class="announce"><span class="tag">NOUVEAU</span> Le <b>Brand Tracker</b> est disponible — reconstituez le funnel complet de vos concurrents. <a href="#features" style="color:var(--acc);font-weight:600">Découvrir →</a></div>
+<div class="announce" id="announce"><span class="tag" id="antag">NOUVEAU</span> <span id="antxt">Le <b>Brand Tracker</b> est disponible — reconstituez le funnel complet de vos concurrents.</span> <a href="#features" id="anlink" style="color:var(--acc);font-weight:600">Découvrir →</a></div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -314,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
     </div>
     <div class="navcta">
       <a class="ghost" href="#">Se connecter</a>
-      <a class="btn" href="#pricing">Essai gratuit</a>
+      <button class="btn" data-signup="Gratuit">Essai gratuit</button>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -331,17 +357,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <div class="pill rv"><span class="dotp"></span> +12 000 e-commerçants nous font déjà confiance</div>
-    <h1 class="rv d1">Trouvez les produits <span class="grad typing" id="typing">gagnants</span><br>avant tout le monde.</h1>
-    <p class="sub rv d2">TrendTrack scanne des milliers de boutiques Shopify &amp; WooCommerce et des millions de publicités chaque jour pour détecter en temps réel ce qui explose — avant que ça sature.</p>
+    <div class="pill rv"><span class="dotp"></span> <span id="herobadge">+12 000 e-commerçants nous font déjà confiance</span></div>
+    <h1 class="rv d1"><span id="titlebefore">Trouvez les produits</span> <span class="grad typing" id="typing">gagnants</span><br><span id="titleafter">avant tout le monde.</span></h1>
+    <p class="sub rv d2" id="herosub">TrendTrack scanne des milliers de boutiques Shopify &amp; WooCommerce et des millions de publicités chaque jour pour détecter en temps réel ce qui explose — avant que ça sature.</p>
     <div class="heroctas rv d3">
-      <a class="btn big" href="#pricing">Commencer gratuitement</a>
-      <a class="btn big dark" href="#explorer">▶&nbsp; Voir la démo live</a>
+      <button class="btn big" data-signup="Gratuit" id="ctaprimary">Commencer gratuitement</button>
+      <a class="btn big dark" href="#explorer" id="ctasecondary">▶&nbsp; Voir la démo live</a>
     </div>
     <div class="proof rv d4">
       <div class="avatars"><span>🧑‍💻</span><span>👩‍🚀</span><span>🧔</span><span>👩‍💼</span><span>🧑‍🎤</span></div>
       <span class="stars">★★★★★</span>
-      <span><b style="color:var(--txt)">4,8/5</b> — noté par plus de 900 utilisateurs</span>
+      <span><b style="color:var(--txt)" id="rating">4,8/5</b> — <span id="ratingcount">noté par plus de 900 utilisateurs</span></span>
       <span style="color:var(--dim)">·</span>
       <span>Sans carte bancaire</span>
     </div>
@@ -386,12 +412,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
 
 <!-- STATS -->
 <div class="stats">
-  <div class="wrap statgrid">
-    <div class="stat rv"><div class="n"><span class="count" data-to="8500">0</span>+</div><div class="lbl">boutiques scannées chaque jour</div></div>
-    <div class="stat rv d1"><div class="n"><span class="count" data-to="1200000">0</span>+</div><div class="lbl">publicités dans l'Ad Library</div></div>
-    <div class="stat rv d2"><div class="n"><span class="count" data-to="45000">0</span>+</div><div class="lbl">produits trackés en temps réel</div></div>
-    <div class="stat rv d3"><div class="n"><span class="count" data-to="12000">0</span>+</div><div class="lbl">e-commerçants actifs</div></div>
-  </div>
+  <div class="wrap statgrid" id="statgrid"></div>
 </div>
 
 <!-- FEATURES -->
@@ -509,12 +530,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
     </div>
     <div class="caro rv">
       <div class="slides">
-        <div class="slidetrack" id="strack">
-          <div class="slide"><span class="stars">★★★★★</span><p class="q">« TrendTrack a été un vrai game changer. Aucun outil n'est aussi complet ni ne donne autant de data. C'est aujourd'hui le seul abonnement que je garde. »</p><div class="who"><span class="av">🧔</span><div><div class="nm">Karim B.</div><div class="rl">Dropshipper — 7 chiffres</div></div></div></div>
-          <div class="slide"><span class="stars">★★★★★</span><p class="q">« Le Brand Tracker m'a permis de reconstituer le funnel complet d'un concurrent en une après-midi. J'ai adapté mes créatives et mon ROAS a doublé en deux semaines. »</p><div class="who"><span class="av">👩‍💼</span><div><div class="nm">Sarah L.</div><div class="rl">Media buyer — agence e-com</div></div></div></div>
-          <div class="slide"><span class="stars">★★★★★</span><p class="q">« Je repérais mes produits à la main sur TikTok, je perdais des heures. Maintenant j'ouvre TrendTrack le matin et j'ai ma shortlist en 10 minutes, avec le CA estimé des boutiques. »</p><div class="who"><span class="av">🧑‍💻</span><div><div class="nm">Thomas R.</div><div class="rl">Fondateur — marque DTC</div></div></div></div>
-          <div class="slide"><span class="stars">★★★★★</span><p class="q">« Enfin un outil français, avec un support qui répond vite et une interface claire. L'extension Chrome est devenue un réflexe : j'analyse chaque boutique que je croise. »</p><div class="who"><span class="av">👩‍🚀</span><div><div class="nm">Émilie D.</div><div class="rl">Freelance e-commerce</div></div></div></div>
-        </div>
+        <div class="slidetrack" id="strack"></div>
       </div>
       <div class="caronav">
         <button class="cbtn" id="cprev" aria-label="Précédent">←</button>
@@ -537,63 +553,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
         <button id="pa">Annuel <span class="save">-30%</span></button>
       </div>
     </div>
-    <div class="plans">
-      <div class="plan rv">
-        <div class="pname2">Gratuit</div>
-        <div class="pdesc">Pour découvrir l'outil et faire vos premières recherches.</div>
-        <div class="price"><span class="cur">€</span><span class="pv" data-m="0" data-a="0">0</span><span class="per">/mois</span></div>
-        <div class="wasprice"></div>
-        <ul class="check">
-          <li>7 outils inclus</li>
-          <li>Top 10 des produits du jour</li>
-          <li>Recherches limitées</li>
-          <li>Sans carte bancaire</li>
-        </ul>
-        <a class="btn dark" href="#">Commencer</a>
-      </div>
-      <div class="plan rv d1">
-        <div class="pname2">Starter</div>
-        <div class="pdesc">Pour les dropshippers qui cherchent leur premier produit gagnant.</div>
-        <div class="price"><span class="cur">€</span><span class="pv" data-m="45" data-a="31">45</span><span class="per">/mois</span></div>
-        <div class="wasprice pw" data-m="" data-a="45 € facturé mensuellement"></div>
-        <ul class="check">
-          <li>Produits gagnants illimités</li>
-          <li>Boutiques en tendance</li>
-          <li>Analytics de boutiques</li>
-          <li>Extension Chrome</li>
-        </ul>
-        <a class="btn dark" href="#">Essayer Starter</a>
-      </div>
-      <div class="plan pop rv d2">
-        <span class="poptag">⚡ LE PLUS POPULAIRE</span>
-        <div class="pname2">Pro</div>
-        <div class="pdesc">Pour scaler : ad spy complet, tracking concurrents et data illimitée.</div>
-        <div class="price"><span class="cur">€</span><span class="pv" data-m="89" data-a="63">89</span><span class="per">/mois</span></div>
-        <div class="wasprice pw" data-m="" data-a="89 € facturé mensuellement"></div>
-        <ul class="check">
-          <li>Tout Starter, plus :</li>
-          <li>Ad Library — résultats illimités</li>
-          <li>Suivi de 30 concurrents</li>
-          <li>Brand Tracker</li>
-          <li>2 000 pages annonceurs / mois</li>
-        </ul>
-        <a class="btn" href="#">Essayer Pro</a>
-      </div>
-      <div class="plan rv d3">
-        <div class="pname2">Business</div>
-        <div class="pdesc">Pour les équipes, agences et marques établies.</div>
-        <div class="price"><span class="cur">€</span><span class="pv" data-m="149" data-a="105">149</span><span class="per">/mois</span></div>
-        <div class="wasprice pw" data-m="" data-a="149 € facturé mensuellement"></div>
-        <ul class="check">
-          <li>Tout Pro, plus :</li>
-          <li>Concurrents illimités</li>
-          <li>Multi-utilisateurs</li>
-          <li>Support prioritaire</li>
-          <li>Onboarding dédié</li>
-        </ul>
-        <a class="btn dark" href="#">Contacter l'équipe</a>
-      </div>
-    </div>
+    <div class="plans" id="plans"></div>
   </div>
 </section>
 
@@ -604,14 +564,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
       <span class="kicker">FAQ</span>
       <h2 class="sect">Questions fréquentes</h2>
     </div>
-    <div class="faq rv">
-      <div class="qa"><button class="q">D'où viennent les données de TrendTrack ?<span class="pl">+</span></button><div class="a"><p>Nos robots scannent en continu des milliers de boutiques Shopify, WooCommerce et autres plateformes, ainsi que les bibliothèques publicitaires de Meta, TikTok et Pinterest. Les données de trafic et de chiffre d'affaires sont des estimations calculées à partir de multiples signaux publics.</p></div></div>
-      <div class="qa"><button class="q">Le plan gratuit est-il vraiment gratuit ?<span class="pl">+</span></button><div class="a"><p>Oui. Le plan gratuit donne accès à 7 outils avec des limites d'usage, sans carte bancaire et sans durée limite. C'est le meilleur moyen de tester l'outil avant de passer sur un plan payant.</p></div></div>
-      <div class="qa"><button class="q">Puis-je annuler à tout moment ?<span class="pl">+</span></button><div class="a"><p>Bien sûr. Les abonnements sont sans engagement : vous pouvez annuler en un clic depuis votre espace client, et vous gardez l'accès jusqu'à la fin de la période déjà payée.</p></div></div>
-      <div class="qa"><button class="q">En quoi TrendTrack est différent des autres adspy tools ?<span class="pl">+</span></button><div class="a"><p>TrendTrack ne se limite pas aux publicités : il relie les pubs aux boutiques et aux produits. Vous voyez l'annonce, la landing page associée, le trafic et le CA estimés de la boutique, son thème et ses apps — tout le funnel, dans un seul outil. Et c'est un outil français, avec un support en français.</p></div></div>
-      <div class="qa"><button class="q">À qui s'adresse TrendTrack ?<span class="pl">+</span></button><div class="a"><p>Aux dropshippers à la recherche de la perle rare, aux media buyers qui optimisent leur ROAS, aux freelances qui prospectent des clients e-commerce, et aux marques DTC qui veulent surveiller leurs concurrents.</p></div></div>
-      <div class="qa"><button class="q">Y a-t-il une réduction sur l'abonnement annuel ?<span class="pl">+</span></button><div class="a"><p>Oui : la facturation annuelle vous fait économiser 30% par rapport au tarif mensuel, et la facturation trimestrielle 15%. Le changement de plan est possible à tout moment.</p></div></div>
-    </div>
+    <div class="faq rv" id="faqbox"></div>
   </div>
 </section>
 
@@ -620,8 +573,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
   <div class="wrap">
     <div class="inner rv">
       <h2 class="sect">Votre prochain best-seller<br>est déjà dans TrendTrack.</h2>
-      <p class="sectsub" style="margin:0 auto 30px">Rejoignez +12 000 e-commerçants qui détectent les tendances avant tout le monde.</p>
-      <a class="btn big" href="#pricing">Commencer gratuitement →</a>
+      <p class="sectsub" style="margin:0 auto 30px">Rejoignez les e-commerçants qui détectent les tendances avant tout le monde.</p>
+      <button class="btn big" data-signup="Gratuit">Commencer gratuitement →</button>
       <p style="color:var(--dim);font-size:13px;margin-top:16px">Sans carte bancaire · Annulable à tout moment</p>
     </div>
   </div>
@@ -658,18 +611,127 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg2
       </div>
     </div>
     <div class="fbottom">
-      <span>© 2026 TrendTrack — Fait avec 🇫🇷 en France</span>
-      <span>Maquette de démonstration — inspirée de trendtrack.io</span>
+      <span id="ftcopy">© 2026 TrendTrack — Fait avec 🇫🇷 en France</span>
+      <span><span id="ftnote">Maquette de démonstration — inspirée de trendtrack.io</span> · <a href="admin.html" style="color:var(--dim)">Admin</a></span>
     </div>
   </div>
 </footer>
 
 <button id="top" aria-label="Retour en haut">↑</button>
 
+<!-- SIGNUP MODAL -->
+<div class="modal-ov" id="mov" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <button class="mclose" id="mclose" aria-label="Fermer">✕</button>
+    <form id="mform" novalidate>
+      <span class="planpill" id="mplan">Offre Gratuite</span>
+      <h3>Créez votre compte gratuit</h3>
+      <p class="msub">Accédez à l'outil en quelques secondes. Sans carte bancaire, sans engagement.</p>
+      <div class="field">
+        <label for="fname">Prénom</label>
+        <input id="fname" name="name" type="text" placeholder="Votre prénom" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label for="femail">Adresse email *</label>
+        <input id="femail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+      </div>
+      <input type="text" name="_honey" class="hpoy" tabindex="-1" autocomplete="off">
+      <button class="btn big" type="submit" id="msubmit">Lancer mon essai gratuit →</button>
+      <p class="mmsg" id="mmsg"></p>
+      <p style="color:var(--dim);font-size:11.5px;margin-top:14px;text-align:center">En vous inscrivant, vous acceptez de recevoir nos emails. Désinscription à tout moment.</p>
+    </form>
+    <div class="msuccess">
+      <div class="big">🎉</div>
+      <h3>Inscription bien reçue !</h3>
+      <p>Merci ! Nous revenons vers vous très vite avec vos accès à l'offre gratuite.</p>
+      <button class="btn big" id="mok" style="margin-top:20px;width:100%;justify-content:center">Parfait !</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ============ helpers ============ */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n.toLocaleString('fr-FR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ default config (used if site-config.json unreachable) ============ */
+let CFG={
+  announce:{tag:'NOUVEAU',html:"Le <b>Brand Tracker</b> est disponible — reconstituez le funnel complet de vos concurrents.",linkText:'Découvrir →',link:'#features'},
+  signupEmail:'perfectdude046@gmail.com',
+  hero:{badge:'+12 000 e-commerçants nous font déjà confiance',titleBefore:'Trouvez les produits',typingWords:['gagnants','tendance','rentables','viraux'],titleAfter:'avant tout le monde.',
+    sub:"TrendTrack scanne des milliers de boutiques Shopify & WooCommerce et des millions de publicités chaque jour pour détecter en temps réel ce qui explose — avant que ça sature.",
+    ctaPrimary:'Commencer gratuitement',ctaSecondary:'▶  Voir la démo live',rating:'4,8/5',ratingCount:'noté par plus de 900 utilisateurs'},
+  stats:[{to:8500,suffix:'+',label:'boutiques scannées chaque jour'},{to:1200000,suffix:'+',label:"publicités dans l'Ad Library"},{to:45000,suffix:'+',label:'produits trackés en temps réel'},{to:12000,suffix:'+',label:'e-commerçants actifs'}],
+  plans:[
+    {name:'Gratuit',desc:"Pour découvrir l'outil et faire vos premières recherches.",monthly:0,annual:0,cta:'Commencer',popular:false,features:['7 outils inclus','Top 10 des produits du jour','Recherches limitées','Sans carte bancaire']},
+    {name:'Starter',desc:'Pour les dropshippers qui cherchent leur premier produit gagnant.',monthly:45,annual:31,cta:'Essayer Starter',popular:false,features:['Produits gagnants illimités','Boutiques en tendance','Analytics de boutiques','Extension Chrome']},
+    {name:'Pro',desc:'Pour scaler : ad spy complet, tracking concurrents et data illimitée.',monthly:89,annual:63,cta:'Essayer Pro',popular:true,features:['Tout Starter, plus :','Ad Library — résultats illimités','Suivi de 30 concurrents','Brand Tracker','2 000 pages annonceurs / mois']},
+    {name:'Business',desc:'Pour les équipes, agences et marques établies.',monthly:149,annual:105,cta:"Contacter l'équipe",popular:false,features:['Tout Pro, plus :','Concurrents illimités','Multi-utilisateurs','Support prioritaire','Onboarding dédié']}
+  ],
+  testimonials:[
+    {emoji:'🧔',quote:"TrendTrack a été un vrai game changer. Aucun outil n'est aussi complet ni ne donne autant de data. C'est aujourd'hui le seul abonnement que je garde.",name:'Karim B.',role:'Dropshipper — 7 chiffres'},
+    {emoji:'👩‍💼',quote:"Le Brand Tracker m'a permis de reconstituer le funnel complet d'un concurrent en une après-midi. J'ai adapté mes créatives et mon ROAS a doublé en deux semaines.",name:'Sarah L.',role:'Media buyer — agence e-com'},
+    {emoji:'🧑‍💻',quote:"Je repérais mes produits à la main sur TikTok, je perdais des heures. Maintenant j'ouvre TrendTrack le matin et j'ai ma shortlist en 10 minutes, avec le CA estimé des boutiques.",name:'Thomas R.',role:'Fondateur — marque DTC'},
+    {emoji:'👩‍🚀',quote:"Enfin un outil français, avec un support qui répond vite et une interface claire. L'extension Chrome est devenue un réflexe : j'analyse chaque boutique que je croise.",name:'Émilie D.',role:'Freelance e-commerce'}
+  ],
+  faq:[
+    {q:"D'où viennent les données de TrendTrack ?",a:"Nos robots scannent en continu des milliers de boutiques Shopify, WooCommerce et autres plateformes, ainsi que les bibliothèques publicitaires de Meta, TikTok et Pinterest. Les données de trafic et de chiffre d'affaires sont des estimations calculées à partir de multiples signaux publics."},
+    {q:'Le plan gratuit est-il vraiment gratuit ?',a:"Oui. Le plan gratuit donne accès à 7 outils avec des limites d'usage, sans carte bancaire et sans durée limite. C'est le meilleur moyen de tester l'outil avant de passer sur un plan payant."},
+    {q:'Puis-je annuler à tout moment ?',a:"Bien sûr. Les abonnements sont sans engagement : vous pouvez annuler en un clic depuis votre espace client, et vous gardez l'accès jusqu'à la fin de la période déjà payée."},
+    {q:'En quoi TrendTrack est différent des autres adspy tools ?',a:"TrendTrack ne se limite pas aux publicités : il relie les pubs aux boutiques et aux produits. Vous voyez l'annonce, la landing page associée, le trafic et le CA estimés de la boutique, son thème et ses apps — tout le funnel, dans un seul outil. Et c'est un outil français, avec un support en français."},
+    {q:"À qui s'adresse TrendTrack ?",a:"Aux dropshippers à la recherche de la perle rare, aux media buyers qui optimisent leur ROAS, aux freelances qui prospectent des clients e-commerce, et aux marques DTC qui veulent surveiller leurs concurrents."},
+    {q:"Y a-t-il une réduction sur l'abonnement annuel ?",a:"Oui : la facturation annuelle vous fait économiser 30% par rapport au tarif mensuel, et la facturation trimestrielle 15%. Le changement de plan est possible à tout moment."}
+  ],
+  footer:{copyright:'© 2026 TrendTrack — Fait avec 🇫🇷 en France',note:'Maquette de démonstration — inspirée de trendtrack.io'}
+};
+
+/* ============ config loader ============ */
+async function loadConfig(){
+  try{
+    const r=await fetch('site-config.json?v='+Date.now(),{cache:'no-store'});
+    if(r.ok){const j=await r.json();Object.keys(j).forEach(k=>CFG[k]=j[k]);}
+  }catch(e){/* offline / file:// : keep defaults */}
+}
+
+/* ============ apply config to static zones ============ */
+function applyConfig(){
+  const c=CFG;
+  $('#antag').textContent=c.announce.tag;
+  $('#antxt').innerHTML=c.announce.html;
+  $('#anlink').textContent=c.announce.linkText;
+  $('#anlink').href=c.announce.link||'#features';
+  $('#herobadge').textContent=c.hero.badge;
+  $('#titlebefore').textContent=c.hero.titleBefore;
+  $('#titleafter').textContent=c.hero.titleAfter;
+  $('#herosub').textContent=c.hero.sub;
+  $('#ctaprimary').textContent=c.hero.ctaPrimary;
+  $('#ctasecondary').innerHTML=esc(c.hero.ctaSecondary).replace(/^▶\s*/,'▶&nbsp; ');
+  $('#rating').textContent=c.hero.rating;
+  $('#ratingcount').textContent=c.hero.ratingCount;
+  $('#ftcopy').textContent=c.footer.copyright;
+  $('#ftnote').textContent=c.footer.note;
+
+  /* stats */
+  $('#statgrid').innerHTML=c.stats.map((s,i)=>`<div class="stat rv ${i?'d'+i:''}"><div class="n"><span class="count" data-to="${+s.to||0}">0</span>${esc(s.suffix||'')}</div><div class="lbl">${esc(s.label)}</div></div>`).join('');
+
+  /* plans */
+  $('#plans').innerHTML=c.plans.map((p,i)=>`<div class="plan ${p.popular?'pop':''} rv ${i?'d'+i:''}">
+    ${p.popular?'<span class="poptag">⚡ LE PLUS POPULAIRE</span>':''}
+    <div class="pname2">${esc(p.name)}</div>
+    <div class="pdesc">${esc(p.desc)}</div>
+    <div class="price"><span class="cur">€</span><span class="pv" data-m="${+p.monthly||0}" data-a="${+p.annual||0}">${+p.monthly||0}</span><span class="per">/mois</span></div>
+    <div class="wasprice pw" data-m="" data-a="${p.monthly>0?esc(p.monthly+' € facturé mensuellement'):''}"></div>
+    <ul class="check">${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    <button class="btn ${p.popular?'':'dark'}" data-signup="${esc(p.name)}">${esc(p.cta)}</button>
+  </div>`).join('');
+
+  /* testimonials */
+  $('#strack').innerHTML=c.testimonials.map(t=>`<div class="slide"><span class="stars">★★★★★</span><p class="q">« ${esc(t.quote)} »</p><div class="who"><span class="av">${t.emoji||'🙂'}</span><div><div class="nm">${esc(t.name)}</div><div class="rl">${esc(t.role)}</div></div></div></div>`).join('');
+
+  /* faq */
+  $('#faqbox').innerHTML=c.faq.map(f=>`<div class="qa"><button class="q" type="button">${esc(f.q)}<span class="pl">+</span></button><div class="a"><p>${esc(f.a)}</p></div></div>`).join('');
+}
 
 /* ============ scroll progress + nav + back-to-top ============ */
 const prog=$('#prog'),nav=$('#nav'),topBtn=$('#top');
@@ -685,35 +747,6 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const burger=$('#burger'),mmenu=$('#mmenu');
 burger.onclick=()=>{mmenu.classList.toggle('open');document.body.classList.toggle('menuopen')};
 $$('#mmenu a').forEach(a=>a.onclick=()=>{mmenu.classList.remove('open');document.body.classList.remove('menuopen')});
-
-/* ============ reveal on scroll ============ */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
-    e.target.querySelectorAll('.vizbar i').forEach(b=>b.style.width=b.dataset.w+'%');
-  }
-}),{threshold:.12});
-$$('.rv').forEach(el=>io.observe(el));
-
-/* ============ typing effect ============ */
-const words=['gagnants','tendance','rentables','viraux'];
-const typeEl=$('#typing');let wi=0,ci=words[0].length,del=true;
-setInterval(()=>{
-  const w=words[wi];
-  if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}
-  else{ci++;if(ci>=words[wi].length){del=true;return}}
-  typeEl.textContent=(del?w:words[wi]).slice(0,Math.max(ci,0))||' ';
-},140);
-
-/* ============ animated counters ============ */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;cio.unobserve(e.target);
-  const to=+e.target.dataset.to,t0=performance.now(),dur=1800;
-  const step=t=>{const p=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-p,3)));
-    e.target.textContent=to>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})+' M':fmt(v);
-    if(p<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
-}),{threshold:.4});
-$$('.count').forEach(el=>cio.observe(el));
 
 /* ============ sparkline generator ============ */
 function spark(up=true,w=88,h=26){
@@ -775,36 +808,19 @@ function renderProds(f){
     <div class="metric"><span>CA mensuel estimé</span><b>${p.ca}</b></div>
   </div>`).join('')||'<p style="color:var(--muted)">Aucun produit pour ce filtre.</p>';
 }
-renderProds('all');
 $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   $$('#filters .chip').forEach(c=>c.classList.remove('act'));b.classList.add('act');
   renderProds(b.dataset.f);
 });
 
-/* ============ feature card cursor glow ============ */
-$$('.fcard').forEach(c=>c.addEventListener('mousemove',e=>{
-  const r=c.getBoundingClientRect();
-  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
-  c.style.setProperty('--my',(e.clientY-r.top)+'px');
-}));
-
 /* ============ tabs ============ */
-const panes=$$('.tabpane');
 $$('.tab').forEach(t=>t.onclick=()=>{
   $$('.tab').forEach(x=>x.classList.remove('act'));t.classList.add('act');
-  panes.forEach((p,i)=>{p.classList.toggle('act',i==+t.dataset.tab);
+  $$('.tabpane').forEach((p,i)=>{p.classList.toggle('act',i==+t.dataset.tab);
     if(i==+t.dataset.tab)p.querySelectorAll('.vizbar i').forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=b.dataset.w+'%',60)});
   });
 });
-
-/* ============ carousel ============ */
-const track=$('#strack'),slides=$$('.slide'),dotsBox=$('#cdots');let cur=0,auto;
-slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dotn'+(i?'':' act');d.onclick=()=>go(i);dotsBox.appendChild(d)});
-function go(i){cur=(i+slides.length)%slides.length;track.style.transform=`translateX(-${cur*100}%)`;
-  $$('.dotn').forEach((d,j)=>d.classList.toggle('act',j===cur));restart()}
-function restart(){clearInterval(auto);auto=setInterval(()=>go(cur+1),6000)}
-$('#cprev').onclick=()=>go(cur-1);$('#cnext').onclick=()=>go(cur+1);restart();
 
 /* ============ pricing toggle ============ */
 const pm=$('#pm'),pa=$('#pa');
@@ -819,15 +835,123 @@ function setBilling(annual){
 }
 pm.onclick=()=>setBilling(false);pa.onclick=()=>setBilling(true);
 
-/* ============ FAQ accordion ============ */
-$$('.qa').forEach(qa=>{
-  const btn=qa.querySelector('.q'),a=qa.querySelector('.a');
-  btn.onclick=()=>{
-    const open=qa.classList.contains('open');
-    $$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.a').style.maxHeight='0'});
-    if(!open){qa.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
-  };
+/* ============ signup modal ============ */
+const mov=$('#mov'),modal=$('#modal'),mform=$('#mform'),mmsg=$('#mmsg'),msubmit=$('#msubmit');
+let curPlan='Gratuit';
+function openModal(plan){
+  curPlan=plan||'Gratuit';
+  $('#mplan').textContent=curPlan==='Gratuit'?'Offre Gratuite':'Plan '+curPlan;
+  modal.classList.remove('done');mmsg.className='mmsg';mmsg.textContent='';
+  mov.classList.add('open');document.body.style.overflow='hidden';
+  setTimeout(()=>$('#femail').focus(),300);
+}
+function closeModal(){mov.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-signup]');
+  if(b){e.preventDefault();openModal(b.dataset.signup)}
 });
+$('#mclose').onclick=closeModal;$('#mok').onclick=closeModal;
+mov.addEventListener('click',e=>{if(e.target===mov)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+mform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#femail').value.trim(),name=$('#fname').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    $('#femail').classList.add('err');
+    mmsg.className='mmsg err';mmsg.textContent='Merci de saisir une adresse email valide.';
+    return;
+  }
+  $('#femail').classList.remove('err');
+  msubmit.disabled=true;msubmit.textContent='Envoi en cours…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.signupEmail),{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:name||'(non renseigné)',
+        email:email,
+        plan:curPlan,
+        _subject:'🚀 Nouvelle inscription TrendTrack — '+curPlan,
+        _template:'table'
+      })
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    modal.classList.add('done');
+  }catch(err){
+    mmsg.className='mmsg err';
+    mmsg.innerHTML='Oups, l\'envoi a échoué. Réessayez, ou écrivez-nous directement : <a style="color:var(--acc)" href="mailto:'+esc(CFG.signupEmail)+'?subject=Inscription%20TrendTrack&body=Bonjour,%20je%20souhaite%20m\'inscrire%20('+encodeURIComponent(email)+')">'+esc(CFG.signupEmail)+'</a>';
+  }finally{
+    msubmit.disabled=false;msubmit.textContent='Lancer mon essai gratuit →';
+  }
+});
+
+/* ============ dynamic init (after config) ============ */
+function initDynamic(){
+  /* reveal on scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
+      e.target.querySelectorAll('.vizbar i').forEach(b=>b.style.width=b.dataset.w+'%');
+    }
+  }),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+
+  /* typing effect */
+  const words=CFG.hero.typingWords&&CFG.hero.typingWords.length?CFG.hero.typingWords:['gagnants'];
+  const typeEl=$('#typing');let wi=0,ci=words[0].length,del=true;
+  typeEl.textContent=words[0];
+  setInterval(()=>{
+    const w=words[wi];
+    if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}
+    else{ci++;if(ci>=words[wi].length){del=true;return}}
+    typeEl.textContent=(del?w:words[wi]).slice(0,Math.max(ci,0))||' ';
+  },140);
+
+  /* animated counters */
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const to=+e.target.dataset.to,t0=performance.now(),dur=1800;
+    const step=t=>{const p=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-p,3)));
+      e.target.textContent=to>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})+' M':fmt(v);
+      if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }),{threshold:.4});
+  $$('.count').forEach(el=>cio.observe(el));
+
+  /* feature card cursor glow */
+  $$('.fcard').forEach(c=>c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  }));
+
+  /* carousel */
+  const track=$('#strack'),slides=$$('.slide'),dotsBox=$('#cdots');let cur=0,auto;
+  dotsBox.innerHTML='';
+  slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dotn'+(i?'':' act');d.onclick=()=>go(i);dotsBox.appendChild(d)});
+  function go(i){cur=(i+slides.length)%slides.length;track.style.transform=`translateX(-${cur*100}%)`;
+    $$('.dotn').forEach((d,j)=>d.classList.toggle('act',j===cur));restart()}
+  function restart(){clearInterval(auto);auto=setInterval(()=>go(cur+1),6000)}
+  $('#cprev').onclick=()=>go(cur-1);$('#cnext').onclick=()=>go(cur+1);restart();
+
+  /* FAQ accordion */
+  $$('.qa').forEach(qa=>{
+    const btn=qa.querySelector('.q'),a=qa.querySelector('.a');
+    btn.onclick=()=>{
+      const open=qa.classList.contains('open');
+      $$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.a').style.maxHeight='0'});
+      if(!open){qa.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+    };
+  });
+}
+
+/* ============ boot ============ */
+(async()=>{
+  await loadConfig();
+  applyConfig();
+  renderProds('all');
+  initDynamic();
+})();
 </script>
 </body>
 </html>
