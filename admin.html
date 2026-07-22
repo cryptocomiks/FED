@@ -209,7 +209,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let TOKEN=null,CFG=null,SHA=null,BRANCH=null,dirty=false;
 
 /* ---------- utils ---------- */
-function toast(msg,ok=true){const t=$('#toast');t.textContent=msg;t.className=ok?'ok show':'ko show';setTimeout(()=>t.classList.remove('show'),4200)}
+let toastTimer=null;
+function toast(msg,ok=true,dur=4200){const t=$('#toast');t.textContent=msg;t.className=ok?'ok show':'ko show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),dur)}
 function b64decode(b){const bin=atob(b.replace(/\n/g,''));const bytes=new Uint8Array([...bin].map(c=>c.charCodeAt(0)));return new TextDecoder().decode(bytes)}
 function b64encode(s){const bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
 async function gh(path,opts={}){
@@ -369,8 +370,12 @@ $('#save').onclick=async()=>{
     $('#savest').textContent='✓ Publié à '+new Date().toLocaleTimeString('fr-FR');
     toast('Modifications publiées ! Le site se met à jour d\'ici 1 à 2 minutes (cache).');
   }catch(e){
+    const msg=e.body&&e.body.message||e.message;
     if(e.status===409){toast('Conflit : le fichier a changé entre-temps. Rechargez puis réessayez.',false)}
-    else toast('Échec de la publication : '+(e.body&&e.body.message||e.message),false);
+    else if(e.status===403||/not accessible/i.test(msg)){
+      toast('⛔ Votre token n\'a pas le droit d\'ÉCRITURE. Recréez-en un : Repository access → « Only select repositories » → cryptocomiks/FED, puis Permissions → Contents → « Read and write ». Déconnectez-vous et collez le nouveau token.',false,12000);
+    }
+    else toast('Échec de la publication : '+msg,false);
   }finally{btn.disabled=false;btn.textContent='🚀 Publier les modifications'}
 };
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
