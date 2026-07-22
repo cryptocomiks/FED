@@ -1,6 +1,6 @@
 {
   "announce": {
-    "tag": "NOUVEAU",
+    "tag": "test",
     "html": "Le <b>Brand Tracker</b> est disponible — reconstituez le funnel complet de vos concurrents.",
     "linkText": "Découvrir →",
     "link": "#features"
@@ -9,7 +9,12 @@
   "hero": {
     "badge": "+12 000 e-commerçants nous font déjà confiance",
     "titleBefore": "Trouvez les produits",
-    "typingWords": ["gagnants", "tendance", "rentables", "viraux"],
+    "typingWords": [
+      "gagnants",
+      "tendance",
+      "rentables",
+      "viraux"
+    ],
     "titleAfter": "avant tout le monde.",
     "sub": "TrendTrack scanne des milliers de boutiques Shopify & WooCommerce et des millions de publicités chaque jour pour détecter en temps réel ce qui explose — avant que ça sature.",
     "ctaPrimary": "Commencer gratuitement",
@@ -18,10 +23,26 @@
     "ratingCount": "noté par plus de 900 utilisateurs"
   },
   "stats": [
-    { "to": 8500, "suffix": "+", "label": "boutiques scannées chaque jour" },
-    { "to": 1200000, "suffix": "+", "label": "publicités dans l'Ad Library" },
-    { "to": 45000, "suffix": "+", "label": "produits trackés en temps réel" },
-    { "to": 12000, "suffix": "+", "label": "e-commerçants actifs" }
+    {
+      "to": 8500,
+      "suffix": "+",
+      "label": "boutiques scannées chaque jour"
+    },
+    {
+      "to": 1200000,
+      "suffix": "+",
+      "label": "publicités dans l'Ad Library"
+    },
+    {
+      "to": 45000,
+      "suffix": "+",
+      "label": "produits trackés en temps réel"
+    },
+    {
+      "to": 12000,
+      "suffix": "+",
+      "label": "e-commerçants actifs"
+    }
   ],
   "plans": [
     {
@@ -31,7 +52,12 @@
       "annual": 0,
       "cta": "Commencer",
       "popular": false,
-      "features": ["7 outils inclus", "Top 10 des produits du jour", "Recherches limitées", "Sans carte bancaire"]
+      "features": [
+        "7 outils inclus",
+        "Top 10 des produits du jour",
+        "Recherches limitées",
+        "Sans carte bancaire"
+      ]
     },
     {
       "name": "Starter",
@@ -40,7 +66,12 @@
       "annual": 31,
       "cta": "Essayer Starter",
       "popular": false,
-      "features": ["Produits gagnants illimités", "Boutiques en tendance", "Analytics de boutiques", "Extension Chrome"]
+      "features": [
+        "Produits gagnants illimités",
+        "Boutiques en tendance",
+        "Analytics de boutiques",
+        "Extension Chrome"
+      ]
     },
     {
       "name": "Pro",
@@ -49,7 +80,13 @@
       "annual": 63,
       "cta": "Essayer Pro",
       "popular": true,
-      "features": ["Tout Starter, plus :", "Ad Library — résultats illimités", "Suivi de 30 concurrents", "Brand Tracker", "2 000 pages annonceurs / mois"]
+      "features": [
+        "Tout Starter, plus :",
+        "Ad Library — résultats illimités",
+        "Suivi de 30 concurrents",
+        "Brand Tracker",
+        "2 000 pages annonceurs / mois"
+      ]
     },
     {
       "name": "Business",
@@ -58,7 +95,13 @@
       "annual": 105,
       "cta": "Contacter l'équipe",
       "popular": false,
-      "features": ["Tout Pro, plus :", "Concurrents illimités", "Multi-utilisateurs", "Support prioritaire", "Onboarding dédié"]
+      "features": [
+        "Tout Pro, plus :",
+        "Concurrents illimités",
+        "Multi-utilisateurs",
+        "Support prioritaire",
+        "Onboarding dédié"
+      ]
     }
   ],
   "testimonials": [
